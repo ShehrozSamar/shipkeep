@@ -88,6 +88,16 @@ pnpm gen               # regenerate code from proto/ and shipkeep.schema.json
 
 Service ports on the host: PostgreSQL 5432, VictoriaLogs 9428, VictoriaMetrics 8428, registry 5000. If one is already taken, set the matching `SHIPKEEP_DEV_*_PORT` in `.env` (see `.env.example`) and adjust both PostgreSQL URLs. Data lives in named Docker volumes. `pnpm dev` provisions a restricted API login after migrations; existing `.env` files need separate runtime and migration URLs as described in [database roles](docs/DATABASE_ROLES.md).
 
+For example, if PostgreSQL already uses host port 5432 on your machine, publish the development container on host port 55432 instead. Only the host side of the mapping changes: PostgreSQL still listens on port 5432 inside the container, so nothing in `deploy/dev/compose.yml` needs to change. In `.env`, set the published port and the port in both database URLs to 55432, keeping the restricted runtime account (`shipkeep_app`) and the migration account (`shipkeep`) separate:
+
+```dotenv
+SHIPKEEP_DEV_POSTGRES_PORT=55432
+DATABASE_URL=postgresql://shipkeep_app:shipkeep-dev-only@localhost:55432/shipkeep
+MIGRATION_DATABASE_URL=postgresql://shipkeep:shipkeep@localhost:55432/shipkeep
+```
+
+Changing only `SHIPKEEP_DEV_POSTGRES_PORT` is not enough: the API and the migrations connect through the two URLs, so if they still point at 5432 they will reach your other PostgreSQL (or nothing at all) instead of the development container. The passwords above are the local development defaults from `.env.example`; never use real credentials here. 
+
 ### Run an agent
 
 The web UI works without an agent. To connect one to your local control plane, install Go, then:
@@ -142,3 +152,7 @@ Never open a public issue for a vulnerability. Follow [SECURITY.md](SECURITY.md)
 ## Code of conduct
 
 Everyone taking part in the project follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+
+
+
