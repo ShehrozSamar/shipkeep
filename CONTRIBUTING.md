@@ -152,7 +152,3 @@ Never open a public issue for a vulnerability. Follow [SECURITY.md](SECURITY.md)
 ## Code of conduct
 
 Everyone taking part in the project follows the [code of conduct](CODE_OF_CONDUCT.md).
-
-
-
-
