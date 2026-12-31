@@ -44,9 +44,10 @@
   const burger = $('.burger');
   // Everything the open menu covers is inert, so focus cannot leave the menu.
   const covered = [
+    $('.skip'),
     $('#sk-status'),
     ...[...menu.parentElement.children].filter((el) => el !== menu),
-  ];
+  ].filter(Boolean);
   const setMenu = (open, refocus = true) => {
     covered.forEach((el) => (el.inert = open));
     menu.hidden = !open;
@@ -79,6 +80,9 @@
     watch.observe(closing);
   }
 
+  // The contribution pages share the header and the menu, and nothing of what follows.
+  if (!$('#sk-steps')) return;
+
   // Hero: the deployment steps light up one after the other, and the ship with them.
   const scene = $('#sk-scene');
   const steps = $$('#sk-steps .step');
@@ -99,6 +103,24 @@
   motion.addEventListener('change', () => {
     if (motion.matches) showStep((step = 6));
   });
+
+  // On a small phone the sponsors pass by in one line (the motion is in site.css). Two copies of the list follow it, so
+  // that the line never ends: they can be touched, but the keyboard and screen readers only meet the first.
+  const belt = $('.run');
+  const marks = $('ul', belt);
+  for (let copy = 0; copy < 2; copy++) {
+    const again = marks.cloneNode(true);
+    again.setAttribute('aria-hidden', 'true');
+    $$('a', again).forEach((link) => (link.tabIndex = -1));
+    marks.after(again);
+  }
+  belt.classList.add('on');
+  // The belt stops for a link reached with the keyboard, which must then be in view, and starts from its beginning again.
+  belt.addEventListener('focusin', ({ target }) => {
+    if (target.matches(':focus-visible'))
+      target.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+  belt.addEventListener('focusout', () => (belt.scrollLeft = 0));
 
   // A code to copy. Where the browser refuses, the code is selected instead.
   $$('[data-copy]').forEach((button) => {

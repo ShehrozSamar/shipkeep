@@ -3,12 +3,18 @@
 </p>
 
 <p align="center">
+  <a href="https://demo.shipkeep.dev"><img alt="Open live demo" src="https://img.shields.io/badge/Open_live_demo-E0282E?style=for-the-badge"></a>
+  <a href="https://github.com/shipkeepdev/shipkeep"><img alt="Star on GitHub" src="https://img.shields.io/badge/%E2%98%85_Star_on_GitHub-24292F?style=for-the-badge"></a>
+</p>
+
+<p align="center">
   <a href="https://shipkeep.dev"><strong>Website</strong></a> ·
   <a href="https://docs.shipkeep.dev"><strong>Documentation</strong></a> ·
   <a href="docs/PRODUCT.md"><strong>Product brief</strong></a> ·
   <a href="docs/ARCHITECTURE.md"><strong>Architecture</strong></a> ·
   <a href="docs/PLAN.md"><strong>Roadmap</strong></a> ·
   <a href="CONTRIBUTING.md"><strong>Contributing</strong></a> ·
+  <a href="https://github.com/shipkeepdev/shipkeep/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee+comments%3A0"><strong>Good first issues</strong></a> ·
   <a href="https://github.com/shipkeepdev/shipkeep/discussions"><strong>Discussions</strong></a>
 </p>
 
@@ -33,6 +39,13 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/enzonic-on-dark.svg">
       <img alt="Enzonic" src="docs/assets/sponsors/enzonic-on-light.svg" height="36" align="middle">
+    </picture>
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://hostman.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/hostman-on-dark.svg">
+      <img alt="Hostman" src="docs/assets/sponsors/hostman-on-light.svg" height="26" align="middle">
     </picture>
   </a>
 </p>
@@ -61,6 +74,12 @@
 
 Shipkeep is a self-hosted platform to deploy applications, databases and services on servers you own: git push to deploy, automatic HTTPS, managed databases with encrypted backups, logs and metrics, without Kubernetes. Failover, preview environments and alerts are planned.
 
+https://github.com/user-attachments/assets/af5009a6-ff20-4fd9-a226-5a3cb39449a0
+
+<p align="center">
+  <sub>From an empty server to a live application over HTTPS: 5 min 37 s. Everything is real, filmed in a few takes that the clock adds up. Only the waits are sped up, and GitHub and the DNS record were set up beforehand.</sub>
+</p>
+
 > [!NOTE]
 > **Shipkeep is in beta.** Its latest prerelease, the fifteenth beta, [`v0.1.0-beta.15`](https://github.com/shipkeepdev/shipkeep/releases/tag/v0.1.0-beta.15), installs on a fresh Ubuntu 24.04 server. A beta can still have a bug that loses data, so keep backups. It deploys images, and GitHub repositories built with a Dockerfile, Railpack or Nixpacks, beside managed databases with encrypted backups. Besides our test lab and continuous integration, it now runs on real servers at three hosting providers: a control plane, a server for applications attached to it over the internet, and a single machine installed from scratch, with upgrades from the web interface. [What works today](#what-works-today) says where it stands, and the [installation procedure](docs/INSTALL.md) says what was tested. It is built in the open under [Apache-2.0](LICENSE), and [contributions are welcome](CONTRIBUTING.md).
 
@@ -76,8 +95,15 @@ Shipkeep is a self-hosted platform to deploy applications, databases and service
 <p align="center">
   <img src="docs/assets/demo.webp" alt="Shipkeep's web UI: the applications list, then a first deployment of an nginx application followed step by step until it is live, then the servers page with two ready servers and the metrics of one." width="100%">
   <br>
-  <sub>A first deployment in the web UI, recorded on 17 December 2026 from <code>main</code> (7e4016a), before <code>v0.1.0-beta.4</code>, on a test lab of two Ubuntu 24.04 containers: one runs the control plane, installed from v0.1.0-beta.2 and upgraded to <code>main</code>, the other is the server, enrolled with the command the Servers page shows. Everything shown is real: both machines with their agents (the control plane machine runs one of its own), a real image started, and the server's CPU, memory, disk and network as its agent measured them. The wait during the deployment plays 10 times faster.</sub>
+  <sub>From the first deployment to live server metrics. The wait plays at 10× speed.</sub>
 </p>
+
+<details>
+<summary>How we recorded this deployment</summary>
+
+A first deployment in the web UI, recorded on 17 December 2026 from <code>main</code> (7e4016a), before <code>v0.1.0-beta.4</code>, on a test lab of two Ubuntu 24.04 containers: one runs the control plane, installed from v0.1.0-beta.2 and upgraded to <code>main</code>, the other is the server, enrolled with the command the Servers page shows. Everything shown is real: both machines with their agents (the control plane machine runs one of its own), a real image started, and the server's CPU, memory, disk and network as its agent measured them. The wait during the deployment plays 10 times faster.
+
+</details>
 
 ## How it works
 
@@ -151,7 +177,23 @@ Shipkeep is young, and a few people make a real difference now. What helps most:
 - **Ask, suggest and discuss** in [Discussions](https://github.com/shipkeepdev/shipkeep/discussions): ideas, questions and use cases are welcome.
 - **Write to us** at [support@shipkeep.dev](mailto:support@shipkeep.dev) for help, or [contact@shipkeep.dev](mailto:contact@shipkeep.dev) for anything else.
 
-If Shipkeep looks useful to you, a star helps other people who run their own servers find it.
+## Contributors
+
+Small changes make a difference on a real server and on a first checkout. Thank you to everyone whose work is in Shipkeep, in order of arrival:
+
+- [@iyuzhang](https://github.com/shipkeepdev/shipkeep/pull/335) let the installers start again after a Docker download fails.
+- [@shravansumanthanan](https://github.com/shipkeepdev/shipkeep/pull/567) put the identifiers that the CLI needs on the environment page.
+- [@ningsiyuan1024](https://github.com/shipkeepdev/shipkeep/pull/574) wrote a message for each reason placement refuses a server.
+- [@afifm561](https://github.com/shipkeepdev/shipkeep/pull/635) linked the README to the roles that each route asks for.
+- [@Innocent-Akim](https://github.com/shipkeepdev/shipkeep/pull/931) added `shipkeep logs` to the CLI.
+- [@flaviomartil](https://github.com/shipkeepdev/shipkeep/pull/1002) tested line endings in the deployment diff.
+- [@pkray2012](https://github.com/shipkeepdev/shipkeep/pull/1015) put the data loss warning before the reset command.
+- [@ShehrozSamar](https://github.com/shipkeepdev/shipkeep/pull/1017) showed how to move a PostgreSQL port that is taken.
+- [@imanhaikal](https://github.com/shipkeepdev/shipkeep/pull/1026) kept emoji whole in failure reasons.
+- [@Ibeuk](https://github.com/shipkeepdev/shipkeep/pull/1028) made small volumes visible in the CLI.
+- [@j-w-i](https://github.com/shipkeepdev/shipkeep/pull/1045) bounded the build output that waits in memory.
+
+[Meet the contributors](https://github.com/shipkeepdev/shipkeep/graphs/contributors) · [Find an unclaimed first issue](https://github.com/shipkeepdev/shipkeep/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee+comments%3A0) · [Read the contribution guide](CONTRIBUTING.md)
 
 ## Run Shipkeep locally
 
@@ -206,7 +248,9 @@ To stop, press `Ctrl+C`, then run `pnpm dev:infra:down`. Your data is kept. `pnp
 If something goes wrong:
 
 - **`The datasource.url property is required`:** the `.env` file is missing (step 3).
-- **`decryption failed` at startup:** `deploy/dev/secrets/kek` no longer matches the database. Run `pnpm dev:infra:reset`, which deletes your local data, then `pnpm dev`.
+- **`decryption failed` at startup:** `deploy/dev/secrets/kek` no longer matches the database. Resetting the local services fixes it, but deletes all your local data: the Docker volumes with the database, logs, metrics and registry images. Only reset a local development environment whose data you can lose.
+  - **To keep your local data,** stop before the reset if the local database holds anything you still need. Press `Ctrl+C`, then run `pnpm dev:infra:down`, which stops the services and keeps the volumes. If you still have the key file that matched the database, put it back at `deploy/dev/secrets/kek` and run `pnpm dev` again.
+  - **If you can lose your local data,** run `pnpm dev:infra:reset`, then `pnpm dev`.
 - **`Service Unavailable` when signing up, or no email in the terminal:** check that `.env` has the `SMTP_*` lines from `.env.example`, then restart `pnpm dev`.
 - **A Docker service port is already taken:** set the matching `SHIPKEEP_DEV_*_PORT` in `.env`. For PostgreSQL, also change the port in both database URLs.
 - **Port 3000 or 4200 is already taken:** stop the program using it. The web UI and its proxy to the API expect these two ports.
