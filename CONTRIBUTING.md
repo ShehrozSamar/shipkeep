@@ -21,15 +21,15 @@ Follow [Run Shipkeep locally](README.md#run-shipkeep-locally). To contribute, yo
 
 Unit tests don't need Docker: `pnpm install`, then `pnpm test`.
 
-If you only touched one package, you can run just its unit tests — still no Docker needed:
+If you only touched one package, you can run just its unit tests from the repository root, without Docker too:
 
-| Area you changed | Command |
-| --- | --- |
-| Domain logic (`packages/domain`) | `pnpm nx test domain` |
+| Area you changed                         | Command                      |
+| ---------------------------------------- | ---------------------------- |
+| Domain logic (`packages/domain`)         | `pnpm nx test domain`        |
 | Config schema (`packages/config-schema`) | `pnpm nx test config-schema` |
-| API client (`packages/api-client`) | `pnpm nx test api-client` |
+| API client (`packages/api-client`)       | `pnpm nx test api-client`    |
 
-`pnpm test:integration` is the exception: it needs Docker (real PostgreSQL and the Go agent via Testcontainers), so make sure the prerequisites in [Run Shipkeep locally](README.md#run-shipkeep-locally) are in place before running it.
+`pnpm test:integration` is the exception: it needs Docker for PostgreSQL (see [Run Shipkeep locally](README.md#run-shipkeep-locally)), and Go 1.26.12 or newer with a C compiler to build the agent.
 
 Checks to run before opening a pull request:
 
